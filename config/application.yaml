@@ -1,0 +1,25 @@
+quarkus:
+  http:
+    cors:
+      enabled: true
+      origins: http://localhost:5173 # добавить фронтенд домен
+      methods: GET,POST,PUT,DELETE,OPTIONS,HEAD
+      headers: accept,authorization,content-type,x-requested-with
+
+  datasource:
+    jdbc:
+      url: jdbc:postgresql://141.8.198.205:5432/postgres
+      database: postgres
+    username: postgres
+    password: 123456analytic
+  app:
+    jwt:
+      secret: TBslQ1T2PVw3tbfP5B9DOxmsaorcJEOmW0eA77PD4tR9xhQTqd11NaTxLnk0o9NPsthhlfMw1z+wsnob1yiYAA==
+      issuer: analytics-trainer
+      access-token-ttl-minutes: 1
+      refresh-token-ttl-days: 14
+
+# команда для запуска через PowerShell
+# $env:JWT_SECRET="TBslQ1T2PVw3tbfP5B9DOxmsaorcJEOmW0eA77PD4tR9xhQTqd11NaTxLnk0o9NPsthhlfMw1z+wsnob1yiYAA=="
+# $env:QUARKUS_CONFIG_LOCATIONS="./config/application.yaml"
+# ./gradlew quarkusDev
